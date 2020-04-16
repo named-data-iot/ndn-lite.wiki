@@ -27,6 +27,46 @@ As shown in the figure, the NDN IoT Access Control is as follow.
   The ephemeral key will be negotiated via Elliptic Curve Diffie-Hellman (ECDH), that is, the decryptor first sends a Decryption Key Request Interest containing decryptor's ECDH pub key bits and the controller will check the access control policy and replies the Data packet containing controller's ECDH pub key bits and also encrypted EK.
   The ephemeral key will be derived through a key derivation function (KDF) and be used to decrypt the EK.
 
+
+```
+/**
+ * Access control protocol spec:
+ *
+ *  Get EKEY from the controller:
+ *  ==============
+ *    Interest Name: /[home-prefix]/NDN_SD_AC/NDN_SD_AC_EK/[service-id]
+ *    Params: MustBeFresh
+ *    Sig Info:
+ *      Key locator: /[home-prefix]/[room]/[device-id]
+ *    Sig Value:
+ *      ECDSA Signature by identity key
+ *  ==============
+ *  This Interest will be sent right after security bootstrapping.
+ *  Repied Data:
+ *  ==============
+ *    Content:
+ *      T=TLV_AC_AES_IV L=? V=bytes: AES IV
+ *      T=TLV_AC_ENCRYPTED_PAYLOAD L=? V=bytes: AES encrypted payload, which is the EKEY for the service
+ *  ==============
+ *
+ *  Get DKEY from the controller:
+ *  ==============
+ *    Interest Name: /[home-prefix]/NDN_SD_AC/NDN_SD_AC_DK/[service-id]
+ *    Params: MustBeFresh
+ *    Sig Info:
+ *      Key locator: /[home-prefix]/[room]/[device-id]
+ *    Sig Value:
+ *      ECDSA Signature by identity key
+ *  ==============
+ *  This Interest will be sent right after security bootstrapping.
+ *  Repied Data
+ *  ==============
+ *    Content:
+ *      T=TLV_AC_AES_IV L=? V=bytes: AES IV
+ *      T=TLV_AC_ENCRYPTED_PAYLOAD L=? V=bytes: AES encrypted payload
+ *  ==============
+ */
+```
 ```
 EK Negotiation:
 

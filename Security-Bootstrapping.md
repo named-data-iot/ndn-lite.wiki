@@ -21,6 +21,35 @@ The figure to the left (taken from the original paper) demonstrates the message 
 
 The current implementation of the sign-on protocol implements the two way exchange of the basic version of the sign-on protocol through a set of API’s on both the controller side (currently implemented as part of the ndn-lite support library for Android) and the device side (currently a part of the ndn-lite library).
 
+# 2) Sign-on Protocol Interface Overview for Application Developers
+
+The current implementation of the sign-on protocol implements the two way exchange of the basic version of the sign-on protocol through a set of API’s on both the controller side (currently implemented as part of the ndn-lite support library for Android) and the device side (currently a part of the ndn-lite library).
+
+Current implemenation is in POSIX package and ndn-iot-controller. It basically follow the description of standard SSP but actually a variant (while remain the same in the protocol level). Given ndn-lite uses per service per device certificate, devices having more than one capabilities will receive multiple identities with corresponding certificates from the security bootstrapping. The standard SSP only suppport one identity certificate. Thus in the POSIX package, the Interest-2 is implemented with optional multiple interests in case of multiple capabilities a device wants to register. As results, Multiple certificates are given back from controller via mulitiple Data-2. Capability is appended as interest parameter in each Interest-2, and controller will treat each Interest-2 differently by looking at capability field.
+
+Strictly following the SSP design philosophy, all certificates should have been given back in a single Data-2. However, this will aggravate fragmentation status on low MTU links. More than ten capabilities (though ndn-lite does not support more than three at this time) will even trigger fragmentation on 802.11 links. We want to minimize fragmentation behaviors for numerous reasons.
+
+The API for security boostrapping is [here](https://github.com/named-data-iot/ndn-lite/blob/master/app-support/security-bootstrapping.h).
+```
+/**
+ * Start the security boostrapping process.
+ * @param device_identifier. INPUT. A string uniquely represent the device, e.g., a randomness.
+ * @param len. INPUT. The len of the string.
+ * @param service_list. INPUT. A array of uint8_t, each uint8_t represents a service provided by the device.
+ * @param list_size. INPUT. The list size.
+ */
+int
+ndn_security_bootstrapping(ndn_face_intf_t* face,
+                           const ndn_bootstrapping_info_t* bootstrapping_info,
+                           const ndn_device_info_t* device_info,
+                           ndn_security_bootstrapping_after_bootstrapping after_bootstrapping);
+```
+
+
+# Outdated Documentation on Bluetooth implementation
+**This part is outdated and Bluetooth implementation is in lack of maintanence for long time. But this document might be helpful if you're interested in port Bluetooth to ndn-lite for your own interest**
+
+
 The implementations for Android and ndn-lite both follow a pattern of having lower level sign-on related API’s for processing and constructing sign-on protocol related messages (https://github.com/named-data-iot/ndn-lite/blob/master/app-support/bootstrapping/secure-sign-on-files/secure-sign-on/variants/basic/sign-on-basic-client.h, https://github.com/peurpdapeurp/ndn-lite-android-support-library/blob/master/android_library_and_example/ndnlitesupport/src/main/java/NDNLiteSupport/SignOnBasicControllerBLE/secureSignOn/SignOnController.java), as well as higher level sign-on related API’s that couple these lower level API’s with a specific transport (such as BLE) to give the user an easy to use API for doing bootstrapping (https://github.com/named-data-iot/ndn-lite/blob/master/app-support/bootstrapping/secure-sign-on-files/secure-sign-on-nrf-sdk-ble/sign-on-basic-client-nrf-sdk-ble.h, https://github.com/peurpdapeurp/ndn-lite-android-support-library/blob/master/android_library_and_example/ndnlitesupport/src/main/java/NDNLiteSupport/SignOnBasicControllerBLE/secureSignOn/SignOnController.java). Only the higher level sign-on API’s that are coupled with transport should be used by application developers, and they will be described in the following sections.
 
 In the current implementations, the only transport that the SSP has been implemented over is Bluetooth Low Energy. In the Android API’s, this is called the SecureSignOnControllerBLE object, while in the device API’s this is called the sign-on-basic-client-nrf-sdk-ble object (the device side wrapper for Bluetooth Low Energy and the sign-on protocol client has currently only been implemented for the nRF52840 board, using the libraries the nRF SDK provides for BLE communication). As such, the sections that follow will describe higher level API's related to SSP over BLE only; however, interfaces for SSP over other transport would likely be very similar.

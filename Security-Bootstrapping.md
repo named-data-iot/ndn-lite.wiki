@@ -21,16 +21,13 @@ The figure to the left (taken from the original paper) demonstrates the message 
 
 The current implementation of the sign-on protocol implements the two way exchange of the basic version of the sign-on protocol through a set of API’s on both the controller side (currently implemented as part of the ndn-lite support library for Android) and the device side (currently a part of the ndn-lite library).
 
-# 2) Sign-on Protocol Interface Overview for Application Developers
-
-The current implementation of the sign-on protocol implements the two way exchange of the basic version of the sign-on protocol through a set of API’s on both the controller side (currently implemented as part of the ndn-lite support library for Android) and the device side (currently a part of the ndn-lite library).
-
 Current implemenation is in POSIX package and ndn-iot-controller. It basically follow the description of standard SSP but actually a variant (while remain the same in the protocol level). Given ndn-lite uses per service per device certificate, devices having more than one capabilities will receive multiple identities with corresponding certificates from the security bootstrapping. The standard SSP only suppport one identity certificate. Thus in the POSIX package, the Interest-2 is implemented with optional multiple interests in case of multiple capabilities a device wants to register. As results, Multiple certificates are given back from controller via mulitiple Data-2. Capability is appended as interest parameter in each Interest-2, and controller will treat each Interest-2 differently by looking at capability field.
 
 Strictly following the SSP design philosophy, all certificates should have been given back in a single Data-2. However, this will aggravate fragmentation status on low MTU links. More than ten capabilities (though ndn-lite does not support more than three at this time) will even trigger fragmentation on 802.11 links. We want to minimize fragmentation behaviors for numerous reasons.
 
 The API for security boostrapping is [here](https://github.com/named-data-iot/ndn-lite/blob/master/app-support/security-bootstrapping.h).
-```
+
+```cpp
 /**
  * Start the security boostrapping process.
  * @param device_identifier. INPUT. A string uniquely represent the device, e.g., a randomness.
@@ -44,6 +41,8 @@ ndn_security_bootstrapping(ndn_face_intf_t* face,
                            const ndn_device_info_t* device_info,
                            ndn_security_bootstrapping_after_bootstrapping after_bootstrapping);
 ```
+
+
 
 
 # Outdated Documentation on Bluetooth implementation

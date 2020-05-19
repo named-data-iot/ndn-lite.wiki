@@ -62,7 +62,7 @@ bootstrapped device                               Service Provider
 #### Interest Packet Format
 
   ```
-  Interest Name: /[home_prefix]/SD-ADV/<own_identity>/<parameters_digest>
+  Interest Name: /[home_prefix]/SD/ADV/<own_identity>/<parameters_digest>
   Parameters: A list of services provided by the device/application
   Signature: Not required
   ```
@@ -73,7 +73,7 @@ bootstrapped device                               Service Provider
 
 #### Instructions
 
-  Every node should register a prefix `/[home_prefix]/SD-ADV` after the device being bootstrapped.
+  Every node should register a prefix `/[home_prefix]/SD/ADV` after the device being bootstrapped.
   After receiving the advertisement Interest packet, the receiver will update its cached service table.
 
 ### Service Status Query Packet Format

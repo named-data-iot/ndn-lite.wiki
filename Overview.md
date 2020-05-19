@@ -29,7 +29,7 @@ With system framework principle in mind, NDN-LITE has **application support** to
 * Lightweight forwarder with reduced functionalities: no support of forwarding hint, RIB management, etc.
 * Lightweight encoding/decoding: reduced memory overhead
     
-#### Differences from NDN-RIOT
+#### Differences from NDN-RIOT (broken)
 * The original goal to renew/improve NDN-RIOT codebase.
 * Designed not only for RIOT but as a framework that can work with all IoT platforms **(raw C)**
 * Doesn't support multi-process design of forwarder and applications
@@ -40,13 +40,9 @@ With system framework principle in mind, NDN-LITE has **application support** to
 Where we are now
 -------------------
 
-* High-level support has not been fully realized. Now developers still need to manually configure face and work with Interest/Data
 * Can be adapt to **any platform that supports C**. So far the supported platforms are:
-    * nRF52 boards
+    * nRF52 boards (broken)
     * Rasberry PIs
-
-* Some system modules are missing now:
-    * Access Control (design outdated), Pub Sub
  
 Our team is actively maintaining the codebase and exploring the design and implementation for the remaining issues.
 
@@ -70,8 +66,7 @@ The following block diagram presents the architecture of the project.
 
 * **Service Discovery**: To discover available services around and advertise one's own services.
 
-* **Pub Sub**(in progress): To subscribe to services and publish new content to one's own services.
-
+* **Pub Sub**: To subscribe to services and publish new content to one's own services.
 
 * **Access Control**:To protect data confidentiality and grant access rights to authorized identities. Old version is now removed. New version work in progress.
 
@@ -98,8 +93,6 @@ The following block diagram presents the architecture of the project.
 * **Fragmentation**: To fragment/assemble NDN's wire format packets into/from byte chunks to fit link layer MTUs.
 
 * **Crypto Support**: To support crypto, including SHA2 module, AES module, ECC module, HMAC module, and RNG module with default backend.
-
-
 
 
 ### Adaptation Component (Platform Dependent)
@@ -171,7 +164,7 @@ Because this "NDN-LITE + Adaptation" structure is to allow NDN-LITE to work with
 * `./examples`: Applications 
 
 #### Quick View of Current Packages
-##### [nRF52 package](https://github.com/named-data-iot/ndn-iot-package-over-nordic-sdk)
+##### [nRF52 package (broken)](https://github.com/named-data-iot/ndn-iot-package-over-nordic-sdk)
 * NDN-LITE Codebase
 * Face Adaptation
     * BLE Face
@@ -180,7 +173,7 @@ Because this "NDN-LITE + Adaptation" structure is to allow NDN-LITE to work with
     * RNG Adaptation
     * SHA Adaptation
 
-##### [POSIX package](https://github.com/named-data-iot/ndn-iot-package-over-posix)
+##### [POSIX package (highly recommended)](https://github.com/named-data-iot/ndn-iot-package-over-posix)
 * NDN-LITE Codebase
 * Face Adaptation
     * UDP Face
